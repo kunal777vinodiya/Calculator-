@@ -1,25 +1,25 @@
-import src.add as add
-import src.mult as mult
-import src.sub as sub
-import src.div as div   
+from src.add import add
+from src.mult import mult
+from src.sub import sub
+from src.div import div   
 import streamlit as st
 
 st.title("Simple Calculator")
 
 
 operation = st.selectbox("Choose an operation", ("Addition", "Subtraction", "Multiplication", "Division"))
-num1 = st.number_input("Enter first number")
-num2 = st.number_input("Enter second number")               
+a = st.number_input("Enter first number")
+b = st.number_input("Enter second number")               
 if st.button("Calculate"):
     if operation == "Addition":
-        result = add.add(num1, num2)
-    elif operation == "Subtraction":
-        result = sub.add(num1, num2)
-    elif operation == "Multiplication":
-        result = mult.add(num1, num2)
-    elif operation == "Division":
-        result = div.div(num1, num2)
-    st.success(f"The result is: {result}")
+        result = add(a, b)
+    if operation == "Subtraction":
+        result = sub(a, b)
+    if operation == "Multiplication":
+        result = mult(a, b)
+    if operation == "Division":
+        result = div(a, b)
+    
 
-    if operation == "Division" and result == "Division by zero error":
-        st.error(result)
+    st.write(f"Result : {result}", )
+st.feedback("stars")
